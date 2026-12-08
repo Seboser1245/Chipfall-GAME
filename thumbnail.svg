@@ -1,0 +1,250 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Dark industrial backdrop gradient -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0a12"/>
+      <stop offset="40%" stop-color="#12121c"/>
+      <stop offset="100%" stop-color="#0c0c14"/>
+    </linearGradient>
+
+    <!-- Gold chip gradient -->
+    <radialGradient id="chipGrad" cx="30%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#f0d86b"/>
+      <stop offset="45%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#a88425"/>
+    </radialGradient>
+
+    <!-- Chip highlight -->
+    <linearGradient id="chipLight" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="60%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Magnet glow -->
+    <radialGradient id="magnetGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00b4ff" stop-opacity="0.35"/>
+      <stop offset="60%" stop-color="#00b4ff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Drop shadow filter -->
+    <filter id="chipShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="4"/>
+      <feOffset dx="2" dy="4" result="offsetblur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.45"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Inner chip ring -->
+    <filter id="chipEdge">
+      <feMorphology operator="dilate" radius="1.5" in="SourceAlpha" result="thicken"/>
+      <feComposite in="thicken" in2="SourceAlpha" operator="out" result="ring"/>
+      <feFlood flood-color="#8a6d1a" flood-opacity="0.9"/>
+      <feComposite in="SourceGraphic" operator="over"/>
+    </filter>
+
+    <!-- Text glow -->
+    <filter id="textGlow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background: dark industrial atrium -->
+  <rect width="1920" height="1080" fill="url(#bgGrad)"/>
+
+  <!-- Distant ceiling lights (bare bulbs) -->
+  <circle cx="200" cy="60" r="18" fill="#fce8b0" opacity="0.9"/>
+  <circle cx="460" cy="70" r="14" fill="#fce8b0" opacity="0.75"/>
+  <circle cx="1460" cy="55" r="16" fill="#fce8b0" opacity="0.8"/>
+  <circle cx="1700" cy="90" r="12" fill="#fce8b0" opacity="0.65"/>
+  <circle cx="860" cy="40" r="20" fill="#fce8b0" opacity="0.85"/>
+
+  <!-- Light rays from ceiling -->
+  <line x1="200" y1="78" x2="200" y2="560" stroke="#2a2214" stroke-width="2" opacity="0.35"/>
+  <line x1="860" y1="60" x2="860" y2="560" stroke="#2a2214" stroke-width="2" opacity="0.35"/>
+  <line x1="1460" y1="73" x2="1460" y2="560" stroke="#2a2214" stroke-width="2" opacity="0.35"/>
+
+  <!-- Horizon / distant wall -->
+  <path d="M0,520 L1920,540 L1920,700 L0,700 Z" fill="#161620"/>
+
+  <!-- Void / central pit dark area -->
+  <ellipse cx="960" cy="740" rx="420" ry="260" fill="#06060c" opacity="0.95"/>
+
+  <!-- ============================================================
+       CHIP SEA — foreground pile (first-person looking down)
+       ============================================================ -->
+  <g filter="url(#chipShadow)">
+    <!-- Big central stack -->
+    <ellipse cx="960" cy="640" rx="230" ry="90" fill="url(#chipGrad)"/>
+    <ellipse cx="960" cy="655" rx="210" ry="78" fill="#b08c28" opacity="0.5"/>
+    <path d="M730,640 Q960,560 1190,640 Q960,700 730,640 Z" fill="#a88425" opacity="0.35"/>
+
+    <!-- Surrounding stacks -->
+    <ellipse cx="340" cy="590" rx="110" ry="42" fill="url(#chipGrad)"/>
+    <ellipse cx="340" cy="605" rx="98" ry="36" fill="#b08c28" opacity="0.5"/>
+    <ellipse cx="1580" cy="620" rx="115" ry="44" fill="url(#chipGrad)"/>
+    <ellipse cx="1580" cy="635" rx="100" ry="38" fill="#b08c28" opacity="0.5"/>
+    <ellipse cx="420" cy="820" rx="105" ry="40" fill="url(#chipGrad)"/>
+    <ellipse cx="420" cy="832" rx="92" ry="34" fill="#b08c28" opacity="0.5"/>
+    <ellipse cx="1490" cy="790" rx="100" ry="38" fill="url(#chipGrad)"/>
+    <ellipse cx="1490" cy="802" rx="88" ry="32" fill="#b08c28" opacity="0.5"/>
+    <ellipse cx="700" cy="890" rx="95" ry="38" fill="url(#chipGrad)"/>
+    <ellipse cx="700" cy="902" rx="83" ry="32" fill="#b08c28" opacity="0.5"/>
+    <ellipse cx="1220" cy="850" rx="100" ry="40" fill="url(#chipGrad)"/>
+    <ellipse cx="1220" cy="862" rx="88" ry="34" fill="#b08c28" opacity="0.5"/>
+
+    <!-- Colored chips (pink / red / blue accents) -->
+    <ellipse cx="1140" cy="600" rx="80" ry="32" fill="#c96a6a"/>
+    <ellipse cx="1140" cy="612" rx="70" ry="28" fill="#9a4a4a" opacity="0.75"/>
+    <ellipse cx="800" cy="760" rx="75" ry="30" fill="#8cc9e8"/>
+    <ellipse cx="800" cy="772" rx="65" ry="26" fill="#5aa0c0" opacity="0.75"/>
+    <ellipse cx="460" cy="690" rx="70" ry="30" fill="#e8a0a0"/>
+    <ellipse cx="460" cy="702" rx="62" ry="26" fill="#b87070" opacity="0.75"/>
+    <ellipse cx="1320" cy="870" rx="68" ry="28" fill="#c96a6a"/>
+    <ellipse cx="1320" cy="882" rx="60" ry="24" fill="#9a4a4a" opacity="0.75"/>
+    <ellipse cx="560" cy="790" rx="60" ry="26" fill="#8cc9e8"/>
+    <ellipse cx="560" cy="802" rx="52" ry="22" fill="#5aa0c0" opacity="0.75"/>
+  </g>
+
+  <!-- Chip edge highlights on the big stack -->
+  <ellipse cx="960" cy="640" rx="230" ry="90" fill="none" stroke="#f0d86b" stroke-width="6" opacity="0.55"/>
+  <ellipse cx="960" cy="640" rx="200" ry="75" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.35"/>
+
+  <!-- ============================================================
+       UI ELEMENTS
+       ============================================================ -->
+
+  <!-- Top-left: Remaining chips counter -->
+  <g transform="translate(50, 40)">
+    <text x="0" y="45" font-family="Arial, sans-serif" font-size="56" font-weight="bold"
+          fill="#f0d86b" filter="url(#textGlow)" letter-spacing="2">1,278,213</text>
+    <text x="0" y="80" font-family="Arial, sans-serif" font-size="20" fill="#c9a860"
+          letter-spacing="3">REMAINING CHIPS</text>
+  </g>
+
+  <!-- Top-right: Skill points -->
+  <g transform="translate(1780, 40)" text-anchor="end">
+    <text x="0" y="45" font-family="Arial, sans-serif" font-size="56" font-weight="bold"
+          fill="#b8b8f0" filter="url(#textGlow)">0</text>
+    <text x="0" y="80" font-family="Arial, sans-serif" font-size="20" fill="#a0a0c8"
+          letter-spacing="3">SKILL POINTS</text>
+  </g>
+
+  <!-- Bottom-left: Controls hint -->
+  <g transform="translate(40, 1030)">
+    <text x="0" y="0" font-family="monospace" font-size="16" fill="#7a7a90"
+          letter-spacing="1">WASD  move    MOUSE  look    CLICK  active tool    F  active tool    G  switch hand / magnet</text>
+    <text x="0" y="22" font-family="monospace" font-size="16" fill="#7a7a90"
+          letter-spacing="1">SPACE  jump    E  use table    WHEEL  bet    TAB  proficiencies    F1  lights    ESC  free mouse</text>
+  </g>
+
+  <!-- Bottom-center: Active tool indicator -->
+  <g transform="translate(860, 1010)">
+    <rect x="-150" y="-10" width="300" height="44" fill="#0d0d16" stroke="#00b4ff" stroke-width="2" rx="6" opacity="0.85"/>
+    <text x="0" y="24" font-family="Arial, sans-serif" font-size="20" font-weight="bold"
+          fill="#00e0ff" text-anchor="middle" letter-spacing="4">TOOL: MAGNET</text>
+  </g>
+
+  <!-- Bottom-right: Bet -->
+  <g transform="translate(1880, 1010)" text-anchor="end">
+    <text x="0" y="0" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#f0d86b">BET 1 SP</text>
+  </g>
+
+  <!-- ============================================================
+       MAGNET VIEWMODEL (lower right, first-person tool)
+       ============================================================ -->
+  <g transform="translate(1480, 690)" filter="url(#chipShadow)">
+    <!-- Magnet body: red U-shape -->
+    <path d="M-100,220 L-100,60 Q-100,0 -85,0 L-50,0 Q-30,0 -30,20 L-30,100 Q-30,140 -10,160 L10,160 Q30,140 30,100 L30,20 Q30,0 50,0 Q70,0 70,10 L70,60 L70,220 L110,220 Q130,220 140,200 L150,180 Q155,160 155,140 L155,20 Q155,0 135,0 L120,0 Q100,0 100,20 L100,100 Q100,140 125,160 L135,160 Q155,140 155,120 L155,60 Q155,40 130,20 L100,20 L-100,20 Z"
+          fill="#c02a1d" stroke="#8a1a12" stroke-width="3"/>
+    <!-- Magnet body shading -->
+    <path d="M-80,220 L-80,60 Q-80,0 -65,0 L-50,0 Q-30,0 -30,20 L-30,100 Q-30,140 -10,160 L10,160 Q30,140 30,100 L30,20 Q30,0 50,0 Q70,0 70,10 L70,60 L70,220 L90,220 Q110,220 120,200 L130,180 Q135,160 135,140 L135,20 Q135,0 115,0 L100,0 Q95,0 95,20 L95,100 Q95,140 105,160 L115,160 Q125,140 125,120 L125,60 Q125,40 105,20 L95,20 L-80,20 Z"
+          fill="#d43a2d" opacity="0.6"/>
+
+    <!-- Cyan poles (top caps) -->
+    <rect x="-75" y="-5" width="45" height="30" fill="#64ffda" rx="3"/>
+    <rect x="105" y="-5" width="45" height="30" fill="#64ffda" rx="3"/>
+    <!-- Pole glow -->
+    <rect x="-75" y="-5" width="45" height="30" fill="#ffffff" opacity="0.4"/>
+    <rect x="105" y="-5" width="45" height="30" fill="#ffffff" opacity="0.4"/>
+
+    <!-- Inner pole details -->
+    <rect x="-65" y="5" width="25" height="20" fill="#bfffef" rx="2"/>
+    <rect x="115" y="5" width="25" height="20" fill="#bfffef" rx="2"/>
+
+    <!-- Magnetic field lines emanating -->
+    <path d="M-60,120 Q-140,200 -220,260" fill="none" stroke="#00b4ff" stroke-width="2" opacity="0.55"/>
+    <path d="M0,120 Q20,180 40,240" fill="none" stroke="#00b4ff" stroke-width="2" opacity="0.55"/>
+    <path d="M60,120 Q120,200 180,250" fill="none" stroke="#00b4ff" stroke-width="2" opacity="0.55"/>
+    <path d="M-60,220 Q-120,320 -180,380" fill="none" stroke="#00b4ff" stroke-width="2" opacity="0.45"/>
+    <path d="M60,220 Q100,300 140,360" fill="none" stroke="#00b4ff" stroke-width="2" opacity="0.45"/>
+
+    <!-- Field glow at tips -->
+    <circle cx="-60" cy="120" r="14" fill="url(#magnetGlow)"/>
+    <circle cx="60" cy="120" r="14" fill="url(#magnetGlow)"/>
+
+    <!-- Label under magnet -->
+    <text x="0" y="260" font-family="Arial, sans-serif" font-size="18" font-weight="bold"
+          fill="#00e0ff" text-anchor="middle" letter-spacing="2">FIELD COIL</text>
+  </g>
+
+  <!-- ============================================================
+       CROSSHAIR (center screen)
+       ============================================================ -->
+  <g transform="translate(960, 540)">
+    <line x1="-22" y1="0" x2="-8" y2="0" stroke="#f0d86b" stroke-width="4" opacity="0.95"/>
+    <line x1="8" y1="0" x2="22" y2="0" stroke="#f0d86b" stroke-width="4" opacity="0.95"/>
+    <line x1="0" y1="-22" x2="0" y2="-8" stroke="#f0d86b" stroke-width="4" opacity="0.95"/>
+    <line x1="0" y1="8" x2="0" y2="22" stroke="#f0d86b" stroke-width="4" opacity="0.95"/>
+    <circle cx="0" cy="0" r="5" fill="#f0d86b" opacity="0.95"/>
+    <circle cx="0" cy="0" r="2" fill="#ffffff"/>
+  </g>
+
+  <!-- ============================================================
+       TITLE (arcane casino style, top center)
+       ============================================================ -->
+  <g transform="translate(960, 210)" text-anchor="middle">
+    <!-- Title glow behind -->
+    <text x="0" y="0" font-family="Arial, sans-serif" font-size="120" font-weight="900"
+          fill="#d4af37" filter="url(#textGlow)" letter-spacing="10">CHIPFALL</text>
+    <!-- Title face -->
+    <text x="0" y="0" font-family="Arial, sans-serif" font-size="120" font-weight="900"
+          fill="#fff" opacity="0.95" letter-spacing="10">CHIPFALL</text>
+    <!-- Subtitle -->
+    <text x="0" y="55" font-family="Arial, sans-serif" font-size="24" fill="#c9a860"
+          letter-spacing="6" opacity="0.9">INDUSTRIAL ATRIUM  •  FIRST-PERSON  •  INCREMENTAL CASINO</text>
+  </g>
+
+  <!-- ============================================================
+       Decorative: floating chips in upper area for depth
+       ============================================================ -->
+  <ellipse cx="240" cy="340" rx="50" ry="20" fill="url(#chipGrad)" opacity="0.7"/>
+  <ellipse cx="240" cy="348" rx="44" ry="18" fill="#b08c28" opacity="0.5"/>
+  <ellipse cx="1680" cy="310" rx="55" ry="22" fill="url(#chipGrad)" opacity="0.75"/>
+  <ellipse cx="1680" cy="318" rx="48" ry="19" fill="#b08c28" opacity="0.5"/>
+  <ellipse cx="600" cy="280" rx="40" ry="16" fill="#c96a6a" opacity="0.8"/>
+  <ellipse cx="600" cy="288" rx="36" ry="14" fill="#9a4a4a" opacity="0.6"/>
+  <ellipse cx="1300" cy="260" rx="45" ry="18" fill="#8cc9e8" opacity="0.8"/>
+  <ellipse cx="1300" cy="268" rx="40" ry="16" fill="#5aa0c0" opacity="0.6"/>
+
+  <!-- Vignette edges -->
+  <rect width="1920" height="1080" fill="none"/>
+  <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+    <stop offset="70%" stop-color="transparent"/>
+    <stop offset="100%" stop-color="#000000" stop-opacity="0.85"/>
+  </radialGradient>
+  <rect width="1920" height="1080" fill="url(#vignette)"/>
+
+  <!-- Subtle film grain texture -->
+  <rect width="1920" height="1080" fill="#ffffff" opacity="0.03">
+    <animate attributeName="opacity" values="0.02;0.04;0.02" dur="0.1s" repeatCount="indefinite"/>
+  </rect>
+</svg>

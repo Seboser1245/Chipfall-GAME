@@ -1,0 +1,65 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scripts/pickup_field.gd" id="3_field"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="4_hud"]
+[ext_resource type="Script" path="res://scripts/atrium_build.gd" id="5_atrium"]
+[ext_resource type="Script" path="res://scripts/dev_panel.gd" id="6_dev"]
+[ext_resource type="PackedScene" path="res://scenes/skill_tree.tscn" id="7_skill_tree"]
+[ext_resource type="Script" path="res://scripts/admin_panel.gd" id="8_admin"]
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="9_pause"]
+[ext_resource type="Script" path="res://scripts/title_screen.gd" id="10_title"]
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 1
+background_color = Color(0.03, 0.025, 0.04, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.46, 0.48, 0.56, 1)
+ambient_light_energy = 0.8
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.7
+glow_bloom = 0.1
+glow_hdr_threshold = 0.9
+fog_enabled = true
+fog_light_color = Color(0.075, 0.08, 0.105, 1)
+fog_density = 0.010
+fog_sky_affect = 0.0
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+light_color = Color(1, 0.87, 0.7, 1)
+light_energy = 1.35
+shadow_enabled = true
+directional_shadow_max_distance = 80.0
+
+[node name="Atrium" type="Node3D" parent="."]
+script = ExtResource("5_atrium")
+
+[node name="Chips" type="MultiMeshInstance3D" parent="."]
+script = ExtResource("3_field")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18.05, 14)
+
+[node name="HUD" parent="." instance=ExtResource("4_hud")]
+
+[node name="SkillTree" parent="." instance=ExtResource("7_skill_tree")]
+
+[node name="DevPanel" type="CanvasLayer" parent="."]
+script = ExtResource("6_dev")
+
+[node name="AdminPanel" type="CanvasLayer" parent="."]
+script = ExtResource("8_admin")
+
+[node name="PauseMenu" type="CanvasLayer" parent="."]
+script = ExtResource("9_pause")
+
+[node name="TitleScreen" type="CanvasLayer" parent="."]
+script = ExtResource("10_title")
